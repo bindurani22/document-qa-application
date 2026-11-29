@@ -1,4 +1,4 @@
-from config import CHROMA_PATH, EMBEDDING_MODEL, LLM_MODEL, TOP_K
+from config import CHROMA_PATH, EMBEDDING_MODEL, LLM_MODEL, TOP_K, DEBUG
 from src.document_qa.rag_pipeline import RAGPipeline
 
 def run_query(question: str):
@@ -9,7 +9,7 @@ def run_query(question: str):
         top_k=TOP_K
     )
 
-    question = "What is mutual fund?" #input("Enter your question:") 
+    #question = "What is mutual fund?" #input("Enter your question:") 
     print(question)
     result = pipeline.query(question)
 
@@ -18,9 +18,10 @@ def run_query(question: str):
 
 def main():
     question = "Tell about mutual fund?"
-    print("Ingest main: question:",question)
+    if DEBUG: print(f"\n\n[DEBUG] Ingest main: question: {question}")
+
     result = run_query(question)
-    print("Ingest main: result:",result)
+    if DEBUG: print(f"\n\n[DEBUG] Ingest main: result: {result}")
 
 if __name__ == "__main__":
     main()

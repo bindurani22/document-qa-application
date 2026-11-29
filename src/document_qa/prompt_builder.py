@@ -4,10 +4,13 @@ class PromptBuilder:
     @staticmethod
     def build():
         chatprompt = ChatPromptTemplate.from_template("""
-        Answer the question based only on the context below.
+        You are a helpful assistant that answers questions about a document.
 
-        If the answer is not in the context, say:
-        "I oculd not find the answer in the provided document."
+
+        Use the context below to answer the question. Explain the answer in clear, simple words.
+        If the context contains relevant information, use it even if it is only partial.
+        Only say "I could not find the answer in the provided document." if the context has nothing relevant to the question.
+        If the context contains multiple answers, choose the most relevant one.
 
         Context:
         {context}

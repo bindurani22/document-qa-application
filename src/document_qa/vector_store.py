@@ -1,3 +1,5 @@
+from config import COLLECTION_NAME
+
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 
@@ -18,6 +20,7 @@ class VectorStoreManager:
 
     def load_vector_store(self):
         return Chroma(
+            collection_name=COLLECTION_NAME,
             persist_directory = self.persist_directory,
             embedding_function = self.embeddings
         )

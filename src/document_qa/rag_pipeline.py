@@ -1,3 +1,4 @@
+from config import DEBUG
 from src.document_qa.vector_store import VectorStoreManager
 from src.document_qa.prompt_builder import PromptBuilder
 from langchain_ollama import ChatOllama
@@ -27,29 +28,29 @@ class RAGPipeline:
 
     def retrieve_chunks(self, question: str):
         search_results = self.vector_store.similarity_search(question, k= self.top_k)
-        print(f"[DEBUG] Retrieved chunkssize {(len(search_results))} for question {(question)}")
+        if DEBUG: print(f"[DEBUG] Retrieved chunkssize {(len(search_results))} for question {(question)}")
 
         return search_results
 
     def build_context(self, documents):
         context = "\n\n ---\n\n".join([doc.page_content for doc in documents])
-        print(f"[DEBUG] Context generated: {(context)}")
+        if DEBUG: print(f"[DEBUG] Context generated: {(context)}")
         return context
 
     def query(self, question:str):
-        print(f"RAG Query Initiated: {(question)}")
+        print(f"[INFO] RAG Query Initiated: {(question)}")
         documents = self.retrieve_chunks(question)
-       # print(f"Chunks filtered:  \n\n {(documents)}")
+       
         context = self.build_context(documents)
         # formatted_prompt = self.prompt.format(context = context, question = question)
         
         prompt_value = self.prompt.invoke({
             "context": context,
-            "question":question
+            "question": question
         })
-        print("prompt_value", prompt_value)
-        response = self.llm.invoke(prompt_value)
-        
+        if DEBUG: print(f"[DEBUG] Generated prompt: {(prompt_value)}")
+
+        response = self.llm.invoke(prompt_value)        
         print(f"\n\n\n---------- \n\n\nGenerated response: {(response.content)}")
 
         return{

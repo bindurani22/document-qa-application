@@ -13,6 +13,7 @@ class DocumentLoader:
         print(f"[DEBUG] Directory path: {path}")
 
         pdf_files = list(path.glob('**/*.pdf'))
+        
         print(f"[DEBUG] No. of pdf file found: {len(pdf_files)}")
         print(f"[DEBUG] PDF Files found: {[str(i) for i in pdf_files]}")
 
